@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One-Page Resume Builder</title>
+<meta name="description" content="Generate a guaranteed single-page, ATS-friendly PDF resume. Font size is auto-maximized via binary search so content always fits exactly one page.">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="page">
+
+  <div class="masthead">
+    <div class="masthead-title">
+      <p class="eyebrow">Single-page, guaranteed</p>
+      <h1>Resume Builder</h1>
+      <p class="sub">Binary-searches font size to fill the page exactly — nothing overflows to page two, nothing gets cut to make it fit.</p>
+    </div>
+    <div class="masthead-spec">
+      RANGE <span>6&ndash;13pt</span><br>
+      PAGE <span>US Letter</span><br>
+      OUTPUT <span>PDF</span>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <div class="actions-top">
+      <button type="button" id="loadExample">Load example data</button>
+    </div>
+
+    <form id="resumeForm">
+      <div class="section-head"><h3>Contact</h3><div class="rule"></div></div>
+      <div class="grid">
+        <input name="name" placeholder="Full Name" required>
+        <input name="email" placeholder="Email">
+        <input name="phone" placeholder="Phone">
+        <input name="linkedin" placeholder="LinkedIn URL">
+        <input name="location" placeholder="Location (optional)">
+      </div>
+
+      <label>Professional Summary</label>
+      <textarea name="summary" rows="3" placeholder="Two or three sentences on what you do and what you're looking for."></textarea>
+
+      <div class="section-head"><h3>Experience</h3><div class="rule"></div></div>
+      <div id="experienceList"></div>
+      <button type="button" class="addBtn" data-add="experience">+ Add Experience</button>
+
+      <div class="section-head"><h3>Projects</h3><div class="rule"></div></div>
+      <div id="projectsList"></div>
+      <button type="button" class="addBtn" data-add="project">+ Add Project</button>
+
+      <div class="section-head"><h3>Education</h3><div class="rule"></div></div>
+      <div id="educationList"></div>
+      <button type="button" class="addBtn" data-add="education">+ Add Education</button>
+
+      <div class="section-head"><h3>Skills</h3><div class="rule"></div></div>
+      <label>Comma-separated</label>
+      <input name="skills" placeholder="Python, SQL, ReportLab, FastAPI">
+
+      <div class="fit-gauge">
+        <div class="fit-gauge-label">
+          <span>Font-fit gauge</span>
+          <span id="gaugeReadout">awaiting generation</span>
+        </div>
+        <div class="fit-gauge-track">
+          <div class="fit-gauge-ruler" id="gaugeRuler">
+            <div class="fit-gauge-marker" id="gaugeMarker"></div>
+          </div>
+        </div>
+        <div class="fit-gauge-scale"><span>6pt</span><span>9.5pt</span><span>13pt</span></div>
+      </div>
+
+      <button type="submit" id="generateBtn">Generate PDF</button>
+    </form>
+
+    <p id="status"></p>
+  </div>
+
+  <footer class="credit">no data stored &middot; generated locally in your session</footer>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
